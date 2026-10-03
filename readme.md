@@ -70,3 +70,8 @@ python onlysearchAuthenticRAG.py
 pip uninstall langchain langchain-core langchain-community -y
 pip install langchain==0.0.354
 ```
+## ต้นแบบระบบผ่าน UI
+
+- [UI แบบแยก container](ui/README.md): ถาม–ตอบและเปิดดูหลักฐานจากข้อมูลที่นำเข้าแล้ว
+- [อธิบายการนำเข้าเอกสาร](lab1-readme-from-text-to-vectordb.md)
+- [อธิบายการค้นหาและสร้างคำตอบ](lab2-readme-from-vectordb-to-final-answer.md)
