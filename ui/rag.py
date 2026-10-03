@@ -12,17 +12,17 @@ class AuthenticSearchRAG:
         self.api_key = os.environ.get("OPENROUTER_API_KEY")
         if not self.api_key:
             raise ValueError("OPENROUTER_API_KEY environment variable not set")
-        
+
         # สร้าง OpenAI client ที่ใช้เรียก Qwen API ผ่าน OpenRouter
         self.client = OpenAI(
             api_key=self.api_key,
             base_url="https://openrouter.ai/api/v1"
         )
-        
+
         # ตั้งค่า embedding model
         self.embed_model = SentenceTransformer('BAAI/bge-m3', device='cpu')
         self.embedding_dim = self.embed_model.get_sentence_embedding_dimension()
-        
+
         # สร้าง wrapper สำหรับ embedding
         class EmbeddingsWrapper:
             def __init__(self, embed_model):
@@ -144,10 +144,10 @@ class AuthenticSearchRAG:
         """ย่อ context ให้มีขนาดไม่เกิน max_tokens"""
         words = context.split()
         estimated_tokens = len(words) * 1.3
-        
+
         if estimated_tokens <= max_tokens:
             return context
-        
+
         target_words = int(max_tokens / 1.3)
         truncated_context = " ".join(words[:target_words])
         return truncated_context + " ...(truncated)"
@@ -162,7 +162,7 @@ class AuthenticSearchRAG:
         # แสดงเอกสารที่พบและใช้เนื้อหาเป็น context
         context = ""
         print(f"\nFound {len(results)} relevant documents for question: '{question}'")
-        
+
         search_results = []
         for i, (doc_id, score, doc) in enumerate(results, 1):
             print(f"\nDOCUMENT {i}/{len(results)}")
@@ -198,7 +198,7 @@ class AuthenticSearchRAG:
 
         # ย่อ context ถ้าจำเป็น
         truncated_context = self.truncate_context(context)
-        
+
         # สร้างคำตอบจาก context
         answer = self.generate_response(question, truncated_context)
         return {"question": question, "answer": answer, "results": search_results}
@@ -225,22 +225,22 @@ Question: {question}"""
         for i, question in enumerate(questions, 1):
             print(f"\n\n===== คำถามที่ {i}/{len(questions)} =====")
             print(f"คำถาม: {question}")
-            
+
             try:
                 # ค้นหาและตอบคำถาม
                 result = self.search_for_question(question, k=k)
-                
+
                 # เพิ่มผลลัพธ์
                 results.append(result)
-                
+
                 # แสดงคำตอบ
                 print(f"\nคำตอบ: {result['answer']}")
             except Exception as e:
                 print(f"เกิดข้อผิดพลาดในการค้นหาคำถาม '{question}': {e}")
                 results.append({"question": question, "answer": f"เกิดข้อผิดพลาด: {str(e)}", "results": []})
-                
+
         return results
-            
+
     def export_results_to_json(self, results, output_file="search_results.json"):
         """ส่งออกผลลัพธ์ไปยังไฟล์ JSON"""
         with open(output_file, 'w', encoding='utf-8') as f:
@@ -271,7 +271,7 @@ def main():
 
     # ค้นหาและตอบคำถาม
     results = rag.search_multiple_questions(questions, k=5)
-    
+
     # ส่งออกผลลัพธ์ไปยังไฟล์ JSON
     rag.export_results_to_json(results, "authentic_rag_search_results.json")
 
