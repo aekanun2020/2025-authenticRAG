@@ -1,5 +1,21 @@
 # ต้นแบบ UI สำหรับ Authentic RAG
 
+## ความสัมพันธ์กับ branch main
+
+Repository มี 2 branches สำหรับงานนี้:
+
+- `main`: โค้ดและเอกสารต้นทาง
+- `codex/complete-system-prototype`: โค้ดหลักเหมือนกับ `main` และเพิ่มต้นแบบ UI แยก container
+
+Branch ต้นแบบเริ่มจาก main commit `4567d3d5d377f6e38ac18afd62133476425f98bf` ไฟล์หลัก [authenticRAG.py](../authenticRAG.py) และ [onlysearchAuthenticRAG.py](../onlysearchAuthenticRAG.py) รวมถึง corpus เดิม ไม่ได้แก้ไข การเปลี่ยนแปลงไฟล์เดิมมีเฉพาะ README เพื่อเพิ่มคำอธิบายและลิงก์ส่วน UI
+
+ส่วนที่เพิ่มเติมอยู่ใน [ui/](README.md): หน้าเว็บถาม–ตอบพร้อมคำถามตัวอย่างและหลักฐาน, เว็บเซิร์ฟเวอร์, Dockerfile และคู่มือใช้งาน
+
+[ui/rag.py](rag.py) เป็นสำเนาแยกจากโค้ดค้นหาเดิม โดยคง BM25, vector search, RRF และ prompt เดิม แต่ตั้งโมเดลเป็น `qwen/qwen3.5-35b-a3b`, บังคับ CPU, ปิด reasoning ตามปัญหา token-budget ที่ตรวจพบ และบันทึก API response จึงไม่ได้อ้างว่าสำเนา UI เหมือนต้นฉบับทุกบรรทัด
+
+เมนูล้างข้อมูล อัปโหลด และนำเข้าใหม่ยังเป็นงานถัดไป ไม่รวมใน revision นี้
+
+
 UI แยก container สำหรับถาม–ตอบด้วยข้อมูลที่นำเข้า OpenSearch แล้ว มีคำถามตัวอย่าง 5 ข้อ แสดงคำตอบ เวลา และหลักฐาน 5 chunks พร้อมคะแนน RRF รับคำถามทีละหนึ่งคำถาม
 
 ## ไฟล์
