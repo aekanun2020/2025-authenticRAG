@@ -2,13 +2,14 @@
 
 คู่มือนี้ให้คำแนะนำการจัดเตรียมระบบ ก่อนรัน authenticRAG.py หรือ onlysearchAuthenticRAG.py
 
+**ผู้ใช้ Windows:** ใช้คู่มือ [readme-for-windows.md](readme-for-windows.md) แทน เพราะคำสั่งในหน้านี้เป็นของ Mac/Linux
+
 ## ความต้องการของระบบ
 
 - Python 3.10+
 - Docker Desktop
 - RAM 8GB+ (แนะนำ)
 - API Key สำหรับ OpenRouter (เรียกโมเดล Qwen ผ่าน OpenRouter) สมัครได้ที่ https://openrouter.ai/keys
-- Ollama
 
 ## โครงสร้างโฟลเดอร์
 
@@ -30,14 +31,10 @@ conda create -n advrag python=3.10
 conda activate advrag
 
 # 2. ติดตั้ง dependencies
-pip install opensearch-py sentence-transformers llama-index llama-index-embeddings-huggingface openai tqdm
-
-pip install langchain
-
-pip install langchain_community
+pip install opensearch-py sentence-transformers llama-index llama-index-embeddings-huggingface openai tqdm "langchain<0.1"
+# หมายเหตุ: ถ้าท้ายผลลัพธ์มีข้อความ ERROR เรื่อง dependency conflicts ของ packaging/wheel ให้ข้ามได้ การติดตั้งสำเร็จแล้ว
 
 # 3. ติดตั้ง OpenSearch
-docker network create opensearch-net
 docker run -d \
   --name opensearch \
   -p 9200:9200 -p 9600:9600 \
@@ -49,8 +46,7 @@ docker run -d \
 # 4. ตั้งค่า API Key สำหรับ OpenRouter (ใช้เรียกโมเดล qwen/qwen-2.5-72b-instruct)
 export OPENROUTER_API_KEY='your_api_key_here'
 
-# 5. ติดตั้ง Ollama ตาม https://ollama.com/download แล้วดาวน์โหลด BAAI/bge-m3 ด้วยคำสั่ง
-ollama pull bge-m3
+# 5. ไม่ต้องติดตั้งอะไรเพิ่ม: รันครั้งแรกโค้ดจะดาวน์โหลดโมเดล BAAI/bge-m3 จาก Hugging Face เอง (หลาย GB ใช้เวลาตามความเร็วเน็ต)
 
 # 6. การนำเข้าเอกสาร
 python authenticRAG.py
