@@ -93,14 +93,14 @@ class AnthropicStyleContextualRAG:
         if not self.opensearch_client.indices.exists(index=self.bm25_index_name):
             bm25_settings = {
                 "settings": {
-                    "analysis": {"analyzer": {"default": {"type": "standard"}}},
+                    "analysis": {"analyzer": {"default": {"type": "thai"}}},
                     "similarity": {"default": {"type": "BM25"}},
                     "index.queries.cache.enabled": False
                 },
                 "mappings": {
                     "properties": {
-                        "content": {"type": "text", "analyzer": "standard"},
-                        "contextualized_content": {"type": "text", "analyzer": "standard"},
+                        "content": {"type": "text", "analyzer": "thai"},
+                        "contextualized_content": {"type": "text", "analyzer": "thai"},
                         "doc_id": {"type": "keyword"},
                         "chunk_id": {"type": "keyword"},
                         "original_index": {"type": "integer", "index": False}
