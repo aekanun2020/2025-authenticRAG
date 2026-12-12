@@ -1,5 +1,7 @@
 # คู่มือการจัดเตรียมระบบ Authentic RAG
 
+> **ฉบับปัจจุบันสำหรับผู้เรียนปี 2026 อยู่ที่ [student-2026-authenticRAG](https://github.com/aekanun2020/student-2026-authenticRAG)**
+
 คู่มือนี้ให้คำแนะนำการจัดเตรียมระบบ ก่อนรัน authenticRAG.py หรือ onlysearchAuthenticRAG.py
 
 **ผู้ใช้ Windows:** ใช้คู่มือ [readme-for-windows.md](readme-for-windows.md) แทน เพราะคำสั่งในหน้านี้เป็นของ Mac/Linux
