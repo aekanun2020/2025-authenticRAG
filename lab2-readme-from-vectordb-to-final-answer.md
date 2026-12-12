@@ -46,7 +46,7 @@ def sparse_search(self, query, k=10):
 
 **Indexing Phase (ตอนเก็บข้อมูล):**
 1. OpenSearch รับ text จาก fields `content` และ `contextualized_content`
-2. ใช้ Thai Analyzer แยกคำ (tokenization)
+2. ใช้ Standard Analyzer แยกคำ (tokenization)
 3. สร้าง inverted index เก็บ:
    - Term positions (คำอยู่ตำแหน่งไหน)
    - Term frequency (คำแต่ละคำปรากฏกี่ครั้ง)
